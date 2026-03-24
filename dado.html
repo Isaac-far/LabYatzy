@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es-CR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yahtzee</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="contenido">
+    <h1 class="titulo-pagina">Yahtzee</h1>
+    <div id="zona-inicio">
+      <button id="btn-iniciar" onclick="iniciarPartida()">Iniciar partida</button>
+    </div>
+    <div id="zona-juego" class="oculto">
+      <div id="panel-izquierdo">
+
+        <div id="dados-fila">
+          <div class="dado-wrap"><div class="dado" data-index="0" style="--rx:0deg;--ry:0deg;">
+            <div class="cara c1"><img src="images/dado1.jpg" alt="dado1"></div>
+            <div class="cara c2"><img src="images/dado2.jpg" alt="dado2"></div>
+            <div class="cara c3"><img src="images/dado3.jpg" alt="dado3"></div>
+            <div class="cara c4"><img src="images/dado4.jpg" alt="dado4"></div>
+            <div class="cara c5"><img src="images/dado5.jpg" alt="dado5"></div>
+            <div class="cara c6"><img src="images/dado6.jpg" alt="dado6"></div>
+          </div></div>
+          <div class="dado-wrap"><div class="dado" data-index="1" style="--rx:0deg;--ry:0deg;">
+            <div class="cara c1"><img src="images/dado1.jpg" alt="dado1"></div>
+            <div class="cara c2"><img src="images/dado2.jpg" alt="dado2"></div>
+            <div class="cara c3"><img src="images/dado3.jpg" alt="dado3"></div>
+            <div class="cara c4"><img src="images/dado4.jpg" alt="dado4"></div>
+            <div class="cara c5"><img src="images/dado5.jpg" alt="dado5"></div>
+            <div class="cara c6"><img src="images/dado6.jpg" alt="dado6"></div>
+          </div></div>
+          <div class="dado-wrap"><div class="dado" data-index="2" style="--rx:0deg;--ry:0deg;">
+            <div class="cara c1"><img src="images/dado1.jpg" alt="dado1"></div>
+            <div class="cara c2"><img src="images/dado2.jpg" alt="dado2"></div>
+            <div class="cara c3"><img src="images/dado3.jpg" alt="dado3"></div>
+            <div class="cara c4"><img src="images/dado4.jpg" alt="dado4"></div>
+            <div class="cara c5"><img src="images/dado5.jpg" alt="dado5"></div>
+            <div class="cara c6"><img src="images/dado6.jpg" alt="dado6"></div>
+          </div></div>
+          <div class="dado-wrap"><div class="dado" data-index="3" style="--rx:0deg;--ry:0deg;">
+            <div class="cara c1"><img src="images/dado1.jpg" alt="dado1"></div>
+            <div class="cara c2"><img src="images/dado2.jpg" alt="dado2"></div>
+            <div class="cara c3"><img src="images/dado3.jpg" alt="dado3"></div>
+            <div class="cara c4"><img src="images/dado4.jpg" alt="dado4"></div>
+            <div class="cara c5"><img src="images/dado5.jpg" alt="dado5"></div>
+            <div class="cara c6"><img src="images/dado6.jpg" alt="dado6"></div>
+          </div></div>
+          <div class="dado-wrap"><div class="dado" data-index="4" style="--rx:0deg;--ry:0deg;">
+            <div class="cara c1"><img src="images/dado1.jpg" alt="dado1"></div>
+            <div class="cara c2"><img src="images/dado2.jpg" alt="dado2"></div>
+            <div class="cara c3"><img src="images/dado3.jpg" alt="dado3"></div>
+            <div class="cara c4"><img src="images/dado4.jpg" alt="dado4"></div>
+            <div class="cara c5"><img src="images/dado5.jpg" alt="dado5"></div>
+            <div class="cara c6"><img src="images/dado6.jpg" alt="dado6"></div>
+          </div></div>
+        </div>
+
+        <div id="controles">
+          <button id="btn-tirar" onclick="tirar()">Tirar dados</button>
+          <p id="resultado">¡Tira los dados!</p>
+        </div>
+
+        <div id="categorias">
+          <p class="categorias-titulo">Seleccioná un dado y anotá una categoría:</p>
+          <div id="botones-categorias">
+            <button class="btn-cat" onclick="anotar('seleccion1')">Número 1</button>
+            <button class="btn-cat" onclick="anotar('seleccion2')">Número 2</button>
+            <button class="btn-cat" onclick="anotar('seleccion3')">Número 3</button>
+            <button class="btn-cat" onclick="anotar('seleccion4')">Número 4</button>
+            <button class="btn-cat" onclick="anotar('seleccion5')">Número 5</button>
+            <button class="btn-cat" onclick="anotar('seleccion6')">Número 6</button>
+            <button class="btn-cat comodin" onclick="anotar('triple')">3 iguales</button>
+            <button class="btn-cat comodin" onclick="anotar('cuadruple')">4 iguales</button>
+            <button class="btn-cat comodin" onclick="anotar('dosPlusTres')">Full house</button>
+            <button class="btn-cat comodin" onclick="anotar('escalaCorta')">Escalera corta</button>
+            <button class="btn-cat comodin" onclick="anotar('escalaLarga')">Escalera larga</button>
+            <button class="btn-cat comodin" onclick="anotar('yahtzee')">Yahtzee</button>
+            <button class="btn-cat comodin" onclick="anotar('suerte')">Suerte</button>
+          </div>
+          <p id="puntos-resultado"></p>
+        </div>
+
+        <div id="zona-fin">
+          <button id="btn-terminar" onclick="terminarPartida()">Terminar partida</button>
+        </div>
+
+      </div>
+
+      <div id="panel-derecho">
+        <h3>Tabla de puntajes</h3>
+        <table id="tabla-puntajes">
+          <thead>
+            <tr><th>Categoría</th><th>Puntos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Número 1</td><td id="pts-seleccion1">-</td></tr>
+            <tr><td>Número 2</td><td id="pts-seleccion2">-</td></tr>
+            <tr><td>Número 3</td><td id="pts-seleccion3">-</td></tr>
+            <tr><td>Número 4</td><td id="pts-seleccion4">-</td></tr>
+            <tr><td>Número 5</td><td id="pts-seleccion5">-</td></tr>
+            <tr><td>Número 6</td><td id="pts-seleccion6">-</td></tr>
+            <tr class="separador"><td colspan="2">— Comodines —</td></tr>
+            <tr><td>3 iguales</td><td id="pts-triple">-</td></tr>
+            <tr><td>4 iguales</td><td id="pts-cuadruple">-</td></tr>
+            <tr><td>Full house</td><td id="pts-dosPlusTres">-</td></tr>
+            <tr><td>Escalera corta</td><td id="pts-escalaCorta">-</td></tr>
+            <tr><td>Escalera larga</td><td id="pts-escalaLarga">-</td></tr>
+            <tr><td>Yahtzee</td><td id="pts-yahtzee">-</td></tr>
+            <tr><td>Suerte</td><td id="pts-suerte">-</td></tr>
+            <tr class="fila-total"><td><strong>Total</strong></td><td id="pts-total"><strong>0</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Algunos códigos fueron obtenidos de W3School y en colaboración de ClaudeAI para orden estructural y estético del código.</p>
+    <a class="hyper-link" href="https://www.w3schools.com/" target="_blank">Visit W3Schools!</a>
+    <a class="hyper-link" href="https://claude.ai/login" target="_blank">Visit ClaudeAI!</a>
+    <br>
+    <p>Pagina desarrollada por Isaac Araya en el curso de Programación IV, UNA 2026</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
